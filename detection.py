@@ -4,7 +4,7 @@ import mss
 import numpy as np
 import cv2
 
-ctype.windll.shcore.SetProcessDpiAwareness(2)
+ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
 with mss.mss() as sct:
     monitor = sct.monitors[1]
