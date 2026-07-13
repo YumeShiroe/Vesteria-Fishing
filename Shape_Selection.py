@@ -34,7 +34,7 @@ class ShapeSelector:
         root.bind("<Return>", self.on_finish)
         root.bind("<Escape>", self.on_quit)
     
-    def _draw_instructions(self):
+    def draw_instructions(self):
         self.canvas.create_text(10, 10, anchor = "nw", text = "Click and drag to draw the area | Enter to finish | Escape to quit", fill = "white", font = ("Arial", 12, "bold"))
 
     def on_press(self, event):
@@ -96,4 +96,9 @@ def main():
     root.mainloop()
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        input("Press Enter to exit")
