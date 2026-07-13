@@ -8,6 +8,10 @@ import cv2
 
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
 
+console = ctypes.windll.kernel32.GetConsoleWindow()
+SW_MINIMIZE = 6
+SW_RESTORE = 9
+
 # UI 
 
 ui = tk.Tk()
@@ -18,11 +22,15 @@ button = tk.Button(ui, text = "Select fishing area", command = ui.destroy)
 button.pack(padx = 40, pady = 20)
 
 ui.mainloop()
-time.sleep(0.5) 
+
+ctypes.windll.user32.ShowWindow(console, SW_MINIMIZE)
+time.sleep(0.5)
 
 with mss.mss() as sct:
     monitor = sct.monitors[1]
     screenshot = np.array(sct.grab(monitor))[:, :, :3]
+
+ctypes.windll.user32.ShowWindow(console, SW_RESTORE)
 
 rectangle = cv2.selectROI("Drag the box around the minigame area and press ENTER", screenshot, showCrosshair = True)
 cv2.destroyAllWindows()
