@@ -1,5 +1,5 @@
 import json
-import ctype
+import ctypes
 import mss
 import numpy as np
 import cv2
