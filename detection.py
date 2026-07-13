@@ -2,9 +2,23 @@ import json
 import ctypes
 import mss
 import numpy as np
+import time
+import tkinter as tk
 import cv2
 
 ctypes.windll.shcore.SetProcessDpiAwareness(2)
+
+# UI 
+
+ui = tk.Tk()
+ui.title("Vesteria Fishing")
+ui.attributes("-topmost", True)
+
+button = tk.Button(ui, text = "Select fishing area", command = ui.destroy)
+button.pack(padx = 40, pady = 20)
+
+ui.mainloop()
+time.sleep(0.5) 
 
 with mss.mss() as sct:
     monitor = sct.monitors[1]
